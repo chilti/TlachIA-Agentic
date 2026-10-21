@@ -1,0 +1,28 @@
+# ClickHouse MCP Service
+# This service provides Model Context Protocol access to ClickHouse
+# It connects to the ClickHouse instance from langfuse-compose.yml
+
+services:
+  clickhouse-mcp:
+    image: mcp/clickhouse
+    restart: always
+    environment:
+      # Connect to remote ClickHouse server (rag database)
+      CLICKHOUSE_HOST: ${CH_REMOTE_HOST:-10.90.0.87}
+      CLICKHOUSE_PORT: ${CH_REMOTE_PORT:-8124}
+      CLICKHOUSE_USER: ${CH_REMOTE_USER:-rag_user}
+      CLICKHOUSE_PASSWORD: ${CH_REMOTE_PASSWORD}
+      CLICKHOUSE_DATABASE: ${CH_REMOTE_DATABASE:-rag}
+      CLICKHOUSE_SECURE: "false"
+      CLICKHOUSE_MCP_SERVER_TRANSPORT: "http"
+      CLICKHOUSE_MCP_BIND_HOST: "0.0.0.0"  # Bind to all interfaces for container networking
+      CLICKHOUSE_MCP_BIND_PORT: "8000"
+      CLICKHOUSE_MCP_AUTH_TOKEN: ${CLICKHOUSE_MCP_AUTH_TOKEN:-}
+    ports:
+      - "127.0.0.1:8002:8000"  # Expose MCP HTTP endpoint on localhost 8002 to avoid port 8000 collision
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import socket; s=socket.create_connection(('localhost',8000),2); s.close()\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
