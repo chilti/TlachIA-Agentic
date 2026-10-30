@@ -34,6 +34,11 @@ Bienvenido a la documentación técnica del **Agentic Data Stack**, el entorno a
    - Configuración de los 8 presets de usuario (`openalex-20b`, `openalex-120b`, `experto-sos-completo`, etc.).
    - Metodología *Plan-then-Execute* (Fase 1: Plan sin llamadas a herramientas $\rightarrow$ Fase 2: Confirmación y ejecución).
 
+6. [**06. Plantillas Maestras para Estudios Cienciométricos y Publicaciones Académicas**](06-plantillas-estudios-investigacion.md)
+   - Catálogo de plantillas en `templates/`: Informe Técnico Institucional (Neurobiología/INB), Artículo Científico IMRyD Q1 (Polaritones), Radar de Frentes de Investigación y Policy Brief.
+   - Protocolo de orquestación en 5 fases para Agente Único (*Plan-then-Execute* $\rightarrow$ Cosecha MCP $\rightarrow$ Modelado cuantitativo $\rightarrow$ Redacción modular $\rightarrow$ Artefactos).
+   - Ejemplos prácticos de prompts para invocar estudios completos en LibreChat.
+
 ---
 
 ## Comandos Rápidos de Operación y Mantenimiento

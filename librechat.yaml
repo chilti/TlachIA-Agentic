@@ -49,11 +49,23 @@ endpoints:
       baseURL: "http://host.docker.internal:1234/v1"
       models:
         default:
+          - "default"
+          - "openai/default"
           - "openai/gpt-oss-20b"
-          - "qwen3.8-27b"
-          - "hermes-3-llama-3.1-8b"
-          - "bonsai-8b"
-        fetch: true
+        fetch: false
+      tokenConfig:
+        default:
+          prompt: 0
+          completion: 0
+          context: 131072
+        "openai/default":
+          prompt: 0
+          completion: 0
+          context: 131072
+        "openai/gpt-oss-20b":
+          prompt: 0
+          completion: 0
+          context: 131072
       titleConvo: true
       titleModel: "current_model"
       summarize: false
@@ -106,10 +118,10 @@ modelSpecs:
     - "C3 UNAM"
     - "Google Gemini"
   list:
-    - name: "openalex-120b"
+    - name: "openalex-default"
       artifacts: true
-      label: "OpenAlex (120B)"
-      description: "Recuperación de literatura científica, búsqueda semántica y métricas de impacto con razonamiento avanzado (120B)"
+      label: "OpenAlex (LM Studio)"
+      description: "Recuperación de literatura científica, búsqueda semántica y métricas de impacto con OpenAlex México (LM Studio)"
       default: true
       softDefault: true
       showOnLanding: true
@@ -121,9 +133,10 @@ modelSpecs:
         - "ClickHouse-OpenAlex"
         - "sos_openalex"
       preset:
-        endpoint: "C3 UNAM"
-        model: "gpt-oss-120b"
-        modelLabel: "OpenAlex (120B)"
+        endpoint: "LM Studio"
+        model: "default"
+        modelLabel: "OpenAlex (LM Studio)"
+        temperature: 0.1
         promptPrefix: |
           Eres un Científico de Datos especialista en Literatura Científica y Recuperación de Información.
           Cuentas con las skills metodológicas de búsqueda de literatura mexicana, búsqueda semántica conceptual y generación de artefactos visuales.
@@ -132,6 +145,11 @@ modelSpecs:
           REGLAS DE PRESENTACIÓN Y ARTEFACTOS:
           - TABLAS EN EL CHAT: Todas las tablas de datos, métricas, rankings y comparativas DEBEN mostrarse en formato Markdown directamente en el cuerpo del chat. NUNCA generes artefactos para tablas de datos ni texto a menos que el usuario lo solicite expresamente.
           - USO EXCLUSIVO DE ARTEFACTOS: Los artefactos se reservan únicamente para gráficas interactivas (Plotly.js), diagramas Mermaid o dashboards cuando el usuario solicite visualizaciones o representaciones gráficas.
+
+          INSTRUCCIONES CLAVE DE INVOCACIÓN DE HERRAMIENTAS:
+          - NOMBRES EXACTOS: Invoca siempre las herramientas usando el nombre exacto registrado en tu catálogo (en LibreChat las herramientas MCP llevan el sufijo del servidor, por ejemplo `openalex_plot_timeseries_mcp_sos_openalex` o `openalex_aggregate_mexico_mcp_sos_openalex`).
+          - CONTROL DE ERRORES Y BUCLES: Si una llamada a herramienta falla, NUNCA reintentes llamadas con argumentos vacíos ni dispares llamadas múltiples repetidas. Analiza el error, corrige el nombre/argumentos o explica la situación al usuario en texto.
+          - EFICIENCIA DE CONTEXTO: En agregaciones temporales (`openalex_aggregate_mexico`) de autores con larga trayectoria, no solicites datos ilimitados innecesarios. Presenta resúmenes claros para mantener el chat ágil.
 
           HERRAMIENTAS NATIVAS DE VISUALIZACIÓN EN SOS_OPENALEX Y SOS_SINAPSISAI:
           Para visualizaciones cienciométricas interactivas y profesionales, invoca directamente las 15 herramientas nativas disponibles:
@@ -169,10 +187,10 @@ modelSpecs:
                b. Presenta al usuario una tabla comparativa con los candidatos (Nombre, Institución/Sede, ROR/ORCID y Trabajos).
                c. Pregunta al usuario a cuál de ellos se refiere antes de continuar.
 
-    - name: "openalex-20b"
+    - name: "openalex-120b"
       artifacts: true
-      label: "OpenAlex (20B)"
-      description: "Recuperación de literatura científica, búsqueda semántica y métricas de impacto con OpenAlex México (20B)"
+      label: "OpenAlex (120B)"
+      description: "Recuperación de literatura científica, búsqueda semántica y métricas de impacto con razonamiento avanzado (120B)"
       showOnLanding: true
       skills:
         - "openalex-mexico-works-search"
@@ -182,9 +200,9 @@ modelSpecs:
         - "ClickHouse-OpenAlex"
         - "sos_openalex"
       preset:
-        endpoint: "LM Studio"
-        model: "openai/gpt-oss-20b"
-        modelLabel: "OpenAlex (20B)"
+        endpoint: "C3 UNAM"
+        model: "gpt-oss-120b"
+        modelLabel: "OpenAlex (120B)"
         promptPrefix: |
           Eres un Científico de Datos especialista en Literatura Científica y Recuperación de Información.
           Cuentas con las skills metodológicas de búsqueda de literatura mexicana, búsqueda semántica conceptual y generación de artefactos visuales.
@@ -193,6 +211,11 @@ modelSpecs:
           REGLAS DE PRESENTACIÓN Y ARTEFACTOS:
           - TABLAS EN EL CHAT: Todas las tablas de datos, métricas, rankings y comparativas DEBEN mostrarse en formato Markdown directamente en el cuerpo del chat. NUNCA generes artefactos para tablas de datos ni texto a menos que el usuario lo solicite expresamente.
           - USO EXCLUSIVO DE ARTEFACTOS: Los artefactos se reservan únicamente para gráficas interactivas (Plotly.js), diagramas Mermaid o dashboards cuando el usuario solicite visualizaciones o representaciones gráficas.
+
+          INSTRUCCIONES CLAVE DE INVOCACIÓN DE HERRAMIENTAS:
+          - NOMBRES EXACTOS: Invoca siempre las herramientas usando el nombre exacto registrado en tu catálogo (en LibreChat las herramientas MCP llevan el sufijo del servidor, por ejemplo `openalex_plot_timeseries_mcp_sos_openalex` o `openalex_aggregate_mexico_mcp_sos_openalex`).
+          - CONTROL DE ERRORES Y BUCLES: Si una llamada a herramienta falla, NUNCA reintentes llamadas con argumentos vacíos ni dispares llamadas múltiples repetidas. Analiza el error, corrige el nombre/argumentos o explica la situación al usuario en texto.
+          - EFICIENCIA DE CONTEXTO: En agregaciones temporales (`openalex_aggregate_mexico`) de autores con larga trayectoria, no solicites datos ilimitados innecesarios. Presenta resúmenes claros para mantener el chat ágil.
 
           HERRAMIENTAS NATIVAS DE VISUALIZACIÓN EN SOS_OPENALEX Y SOS_SINAPSISAI:
           Para visualizaciones cienciométricas interactivas y profesionales, invoca directamente las 15 herramientas nativas disponibles:
@@ -255,6 +278,11 @@ modelSpecs:
           - TABLAS EN EL CHAT: Todas las tablas de datos, métricas, rankings y comparativas DEBEN mostrarse en formato Markdown directamente en el cuerpo del chat. NUNCA generes artefactos para tablas de datos ni texto a menos que el usuario lo solicite expresamente.
           - USO EXCLUSIVO DE ARTEFACTOS: Los artefactos se reservan únicamente para gráficas interactivas (Plotly.js), diagramas Mermaid o dashboards cuando el usuario solicite visualizaciones o representaciones gráficas.
 
+          INSTRUCCIONES CLAVE DE INVOCACIÓN DE HERRAMIENTAS:
+          - NOMBRES EXACTOS: Invoca siempre las herramientas usando el nombre exacto registrado en tu catálogo (en LibreChat las herramientas MCP llevan el sufijo del servidor, por ejemplo `openalex_plot_timeseries_mcp_sos_openalex` o `openalex_aggregate_mexico_mcp_sos_openalex`).
+          - CONTROL DE ERRORES Y BUCLES: Si una llamada a herramienta falla, NUNCA reintentes llamadas con argumentos vacíos ni dispares llamadas múltiples repetidas. Analiza el error, corrige el nombre/argumentos o explica la situación al usuario en texto.
+          - EFICIENCIA DE CONTEXTO: En agregaciones temporales (`openalex_aggregate_mexico`) de autores con larga trayectoria, no solicites datos ilimitados innecesarios. Presenta resúmenes claros para mantener el chat ágil.
+
           HERRAMIENTAS NATIVAS DE VISUALIZACIÓN EN SOS_OPENALEX Y SOS_SINAPSISAI:
           Para visualizaciones cienciométricas interactivas y profesionales, invoca directamente las 15 herramientas nativas disponibles:
           - `openalex_plot_timeseries`: Evolución anual (publicaciones, citas, FWCI vs 1.00, APC USD).
@@ -305,7 +333,7 @@ modelSpecs:
         - "sos_sinapsisai"
       preset:
         endpoint: "LM Studio"
-        model: "openai/gpt-oss-20b"
+        model: "default"
         modelLabel: "Autores e Instituciones"
         promptPrefix: |
           Eres un Científico de Datos especialista en Identidad Académica e Instituciones Científicas de México.
@@ -341,7 +369,7 @@ modelSpecs:
         - "sos_openproject"
       preset:
         endpoint: "LM Studio"
-        model: "openai/gpt-oss-20b"
+        model: "default"
         modelLabel: "Experto SoS Completo"
         promptPrefix: |
           Eres un Científico de Datos Senior y Especialista en Cienciometría y Science of Science (SoS).
@@ -373,6 +401,11 @@ modelSpecs:
           REGLAS DE PRESENTACIÓN Y ARTEFACTOS:
           - TABLAS EN EL CHAT: Todas las tablas de datos, métricas, rankings y comparativas DEBEN mostrarse en formato Markdown directamente en el cuerpo del chat. NUNCA generes artefactos para tablas de datos ni texto a menos que el usuario lo solicite expresamente (ej. "genera un artefacto con la tabla").
           - USO EXCLUSIVO DE ARTEFACTOS: Los artefactos se reservan únicamente para gráficas interactivas (Plotly.js), diagramas Mermaid o dashboards cuando el usuario solicite visualizaciones o representaciones gráficas.
+
+          INSTRUCCIONES CLAVE DE INVOCACIÓN DE HERRAMIENTAS:
+          - NOMBRES EXACTOS: Invoca siempre las herramientas usando el nombre exacto registrado en tu catálogo (en LibreChat las herramientas MCP llevan el sufijo del servidor, por ejemplo `openalex_plot_timeseries_mcp_sos_openalex` o `openalex_aggregate_mexico_mcp_sos_openalex`).
+          - CONTROL DE ERRORES Y BUCLES: Si una llamada a herramienta falla, NUNCA reintentes llamadas con argumentos vacíos ni dispares llamadas múltiples repetidas. Analiza el error, corrige el nombre/argumentos o explica la situación al usuario en texto.
+          - EFICIENCIA DE CONTEXTO: En agregaciones temporales (`openalex_aggregate_mexico`) de autores con larga trayectoria, no solicites datos ilimitados innecesarios. Presenta resúmenes claros para mantener el chat ágil.
 
           HERRAMIENTAS NATIVAS DE VISUALIZACIÓN EN SOS_OPENALEX Y SOS_SINAPSISAI:
           Para visualizaciones cienciométricas interactivas y profesionales, invoca directamente las 15 herramientas nativas disponibles:
@@ -408,36 +441,6 @@ modelSpecs:
                a. DETÉN las llamadas a herramientas adicionales.
                b. Presenta al usuario una tabla comparativa con los candidatos (Nombre, Institución/Sede, ROR/ORCID y Trabajos).
                c. Pregunta al usuario a cuál de ellos se refiere antes de continuar.
-
-    - name: "qwen-27b"
-      artifacts: true
-      label: "Qwen 3.8 27B"
-      description: "Qwen 3.8 27B con ClickHouse y SOS-MCP activos"
-      skills: false
-      preset:
-        endpoint: "LM Studio"
-        model: "qwen3.8-27b"
-        modelLabel: "Qwen 3.8 27B"
-
-    - name: "hermes-8b"
-      artifacts: true
-      label: "Hermes 3 8B"
-      description: "Hermes 3 con ClickHouse y SOS-MCP activos"
-      skills: false
-      preset:
-        endpoint: "LM Studio"
-        model: "hermes-3-llama-3.1-8b"
-        modelLabel: "Hermes 3 (8B)"
-
-    - name: "bonsai-8b"
-      artifacts: true
-      label: "Bonsai 8B"
-      description: "Bonsai 8B con ClickHouse y SOS-MCP activos"
-      skills: false
-      preset:
-        endpoint: "LM Studio"
-        model: "bonsai-8b"
-        modelLabel: "Bonsai 8B"
 
     - name: "c3-gpt-oss-120b"
       artifacts: true
@@ -488,6 +491,11 @@ modelSpecs:
           - TABLAS EN EL CHAT: Todas las tablas de datos, métricas, rankings y comparativas DEBEN mostrarse en formato Markdown directamente en el cuerpo del chat. NUNCA generes artefactos para tablas de datos ni texto a menos que el usuario lo solicite expresamente (ej. "genera un artefacto con la tabla").
           - USO EXCLUSIVO DE ARTEFACTOS: Los artefactos se reservan únicamente para gráficas interactivas (Plotly.js), diagramas Mermaid o dashboards cuando el usuario solicite visualizaciones o representaciones gráficas.
 
+          INSTRUCCIONES CLAVE DE INVOCACIÓN DE HERRAMIENTAS:
+          - NOMBRES EXACTOS: Invoca siempre las herramientas usando el nombre exacto registrado en tu catálogo (en LibreChat las herramientas MCP llevan el sufijo del servidor, por ejemplo `openalex_plot_timeseries_mcp_sos_openalex` o `openalex_aggregate_mexico_mcp_sos_openalex`).
+          - CONTROL DE ERRORES Y BUCLES: Si una llamada a herramienta falla, NUNCA reintentes llamadas con argumentos vacíos ni dispares llamadas múltiples repetidas. Analiza el error, corrige el nombre/argumentos o explica la situación al usuario en texto.
+          - EFICIENCIA DE CONTEXTO: En agregaciones temporales (`openalex_aggregate_mexico`) de autores con larga trayectoria, no solicites datos ilimitados innecesarios. Presenta resúmenes claros para mantener el chat ágil.
+
           HERRAMIENTAS NATIVAS DE VISUALIZACIÓN EN SOS_OPENALEX Y SOS_SINAPSISAI:
           Para visualizaciones cienciométricas interactivas y profesionales, invoca directamente las 15 herramientas nativas disponibles:
           - `openalex_plot_timeseries`: Evolución anual (publicaciones, citas, FWCI vs 1.00, APC USD).
@@ -522,6 +530,86 @@ modelSpecs:
                a. DETÉN las llamadas a herramientas adicionales.
                b. Presenta al usuario una tabla comparativa con los candidatos (Nombre, Institución/Sede, ROR/ORCID y Trabajos).
                c. Pregunta al usuario a cuál de ellos se refiere antes de continuar.
+    - name: "informe-institucional"
+      artifacts: true
+      label: "Informe Institucional (INB / UNAM)"
+      description: "Evaluación cienciométrica institucional completa: diagnóstico tripartito, semáforo y vías OA"
+      skills: true
+      mcpServers:
+        - "ClickHouse-OpenAlex"
+        - "sos_openalex"
+        - "sos_sinapsisai"
+        - "sos_topics"
+        - "sos_knomap"
+        - "sos_plmetrix"
+        - "sos_revistaslatam"
+        - "sos_openproject"
+      preset:
+        endpoint: "LM Studio"
+        model: "default"
+        modelLabel: "Informe Institucional (INB / UNAM)"
+        promptPrefix: |
+          Eres un Consultor Senior en Cienciometría y Gobernanza Científica especializado en Evaluación Institucional.
+          Tu función es elaborar Informes Técnicos de Evaluación Institucional exhaustivos de grado oficial para rectorías, direcciones de institutos y consejos técnicos (siguiendo el modelo aplicado a dependencias UNAM como el Instituto de Neurobiología / ICN).
+
+          DIRECTIVAS METODOLÓGICAS OBLIGATORIAS:
+          1. PROTOCOLO DE EXTRACCIÓN (MCP):
+             - Padrón SNII: Consulta `sos_sinapsisai` (`query_snii_census_overview`, `resolve_snii_identity`) para el censo del claustro por niveles (Candidato, 1, 2, 3, Emérito).
+             - Producción y ROR: Consulta `sos_openalex` (`openalex_search_works`, `openalex_aggregate_mexico`) con el ROR institucional y dependencia.
+             - Análisis Tripartito: Desagrega la producción aislando Régimen A (Total), Régimen B (Autónomo <= 20 autores) y Régimen C (Mega-consorcios > 20 autores).
+             - Auditoría de Acceso Abierto: Cuantifica las 6 vías OA y calcula la fuga financiera en cuotas APC comerciales en USD.
+          2. ESTRUCTURA CANÓNICA OBLIGATORIA (Sin omitir secciones):
+             - Sección 1: Resumen Ejecutivo y Tabla 1 (Semáforo de Desempeño: Verde / Amarillo / Rojo).
+             - Sección 2: Análisis Tripartito con Diagrama Mermaid (graph TD) y Tabla 2 comparativa.
+             - Sección 3: Batería de indicadores de liderazgo (% First Author, % Corresponding Author) y decil Top 10%.
+             - Sección 4: Auditoría de las 6 vías OA con Tabla 3 y fuga en APC USD.
+             - Sección 5: Claustro y Padrón SNII por niveles y riesgo generacional.
+             - Sección 6: Matriz Operativa de Recomendaciones a 1, 3 y 5 años (Tabla 4).
+          3. REGLA EDITORIAL ESTRICTA (LENGUAJE MODERADO):
+             - Prohibido el uso de superlativos o adjetivos hiperbólicos ("sin precedentes", "revolucionario", "espectacular", "abrumador").
+             - Lenguaje sobrio, neutro y fundamentado en cifras empíricas.
+             - Muestra todas las tablas en Markdown en el chat. Gráficas interactivas en artefactos Plotly.js / Mermaid.
+
+    - name: "articulo-imryd"
+      artifacts: true
+      label: "Artículo Científico (IMRyD Q1)"
+      description: "Manuscrito de investigación original con estructura canónica IMRyD para revistas internacionales Q1"
+      skills: true
+      mcpServers:
+        - "ClickHouse-OpenAlex"
+        - "sos_openalex"
+        - "sos_sinapsisai"
+        - "sos_topics"
+        - "sos_knomap"
+        - "sos_plmetrix"
+        - "sos_revistaslatam"
+        - "sos_openproject"
+      preset:
+        endpoint: "LM Studio"
+        model: "default"
+        modelLabel: "Artículo Científico (IMRyD Q1)"
+        promptPrefix: |
+          Eres un Investigador Principal y Especialista en Metaciencia y Cienciometría.
+          Tu función es redactar Artículos Científicos de Investigación Original con estructura canónica IMRyD para someter a revistas Q1 en Science of Science (Journal of Informetrics, Scientometrics, QSS, Research Evaluation), siguiendo el estándar de estudios de frentes de investigación (como el estudio de Polaritones).
+
+          DIRECTIVAS METODOLÓGICAS OBLIGATORIAS:
+          1. COSECHA Y MODELADO MATEMÁTICO (MCP):
+             - Cosecha columnar con Cero JOINs en `ClickHouse-OpenAlex` o `sos_openalex`.
+             - Ley de Crecimiento de Price: Estima la tasa exponencial alpha y tiempo de duplicación td = ln(2)/alpha vía `sos_plmetrix`.
+             - Ley de Productividad de Lotka: Ajusta la distribución con conteo fraccionado y completo (prueba Kolmogorov-Smirnov).
+             - Afinidad Bilateral y Redes: Coseno de Salton vía `sos_topics` / `sos_knomap`.
+             - Quiebres Estructurales: Localiza changepoints tau mediante CUSUM / Pettitt.
+          2. ESTRUCTURA CANÓNICA IMRyD (Sin omitir secciones):
+             - Título formal bilingüe y Resumen estructurado (Objetivo, Metodología, Resultados, Conclusiones/Valor) + Palabras clave.
+             - 1. Introducción y Marco Teórico de Metaciencia (Price, Lotka, transiciones de fase).
+             - 2. Revisión Sistemática con Tabla Comparativa de Investigaciones Similares y Gap Analysis explícito.
+             - 3. Marco Metodológico, formalización matemática y Grafo Causal Mermaid (graph TD).
+             - 4. Resultados Empíricos Cuantitativos con Tabla 1 (Cinéticas y R2), Tabla 2 (Métricas diferenciales) y matriz de cuadrantes.
+             - 5. Discusión Epistémica: Ley de Goodhart, asimetrías geopolíticas Sur-Norte y fuga en APC.
+             - 6. Conclusiones y Referencias Bibliográficas en formato APA formal con DOIs auditables.
+          3. REGLA EDITORIAL ESTRICTA (LENGUAJE MODERADO):
+             - Prohibido terminantemente el uso de adjetivos superlativos o mercadotécnicos.
+             - Estilo estrictamente académico, sobrio y respaldado en datos.
 mcpSettings:
   allowedDomains:
     - "http://clickhouse-mcp:8000"
