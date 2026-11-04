@@ -167,3 +167,4 @@ Para rastrear el grafo de citaciones sin salir del entorno local ni violar la re
 - `--depth`: Profundidad de exploración (1 = vecinos directos, 2 = vecinos de segundo orden).
 - `--top-citations`: Número de candidatos más influyentes a priorizar para tamizaje PRISMA.
 - `--output`: Directorio para guardar los reportes `snowball_candidates.json` y `prisma_flow_data.json`.
+

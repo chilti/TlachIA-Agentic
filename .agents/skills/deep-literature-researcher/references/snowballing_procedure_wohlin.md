@@ -53,3 +53,4 @@ flowchart TD
    - Artículos citados por más de una semilla reciben una prioridad de tamizaje superior, al conformar el núcleo de co-citación (*co-citation core*).
 3. **Criterio de Parada:**
    - Se alcanza la saturación cuando una ronda completa no produce ningún artículo elegible nuevo o cuando la proporción de nuevos artículos elegibles es marginal ($< 5\%$).
+

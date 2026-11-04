@@ -44,3 +44,4 @@ Basado en: Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, 
 25. **Registro y Protocolo:** Indicar si el protocolo fue registrado previamente (PROSPERO, OSF) y dónde está disponible.
 26. **Financiamiento:** Fuentes de apoyo y rol de los patrocinadores.
 27. **Conflictos de Interés:** Declaración explícita de ausencia de conflictos.
+

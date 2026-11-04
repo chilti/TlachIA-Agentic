@@ -53,3 +53,4 @@ El instrumento **PRESS 2015** es el estándar metodológico internacional para e
   - ¿El filtro temporal está justificado por un hito histórico o regulatorio (p. ej., año de descubrimiento o publicación de una ley)?
   - ¿Los filtros de idioma sesgan la evidencia hacia el hemisferio anglosajón, omitiendo aportes clave de Iberoamérica o Asia?
   - ¿El filtro de tipo de documento (`doctype`) descarta revisiones o *conference papers* que contienen síntesis fundamentales?
+
