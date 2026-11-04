@@ -48,3 +48,4 @@ La guía **GLOBAL** surge del consenso de la comunidad académica internacional 
 ### Dominio 7: Ciencia Abierta y Disponibilidad de Datos y Código
 - **Disponibilidad de Datos:** Repositorio público (Zenodo, OSF, Figshare, GitHub) con el archivo canónico de metadatos (Parquet, CSV, RIS).
 - **Scripts de Reproducibilidad:** Código fuente documentado con semillas fijas (`random_state=42`) para que cualquier investigador pueda regenerar las redes y tablas.
+
