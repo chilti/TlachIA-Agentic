@@ -70,4 +70,3 @@ $$\text{Criterio de Inclusión Híbrido}: \quad d \in \text{Corpus} \iff d \in \
 Donde $k$ es el **umbral de densidad de citación núcleo** (típicamente $k=2$ o $k=3$):
 * Si un documento externo fue descubierto por citar o ser citado por una semilla, **solo se retiene si se conecta simultáneamente con al menos $k$ documentos del núcleo inicial**.
 * Esto actúa como una barrera topológica que impide que la búsqueda se fugue hacia disciplinas tangenciales.
-

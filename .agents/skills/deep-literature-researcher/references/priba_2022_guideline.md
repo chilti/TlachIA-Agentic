@@ -39,4 +39,3 @@ A diferencia del PRISMA médico tradicional (diseñado para evaluar sesgos de in
 * Algoritmo de partición comunitaria (Leiden, Louvain, Infomap) y parámetros de resolución ($\gamma$).
 * Software empleado y versiones (VOSviewer, Bibliometrix, KnoMap, Python).
 * Identificación y discusión de sesgos de cobertura lingüística o indexación de las bases.
-

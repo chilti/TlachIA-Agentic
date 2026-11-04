@@ -83,4 +83,3 @@ Comparativa exhaustiva de sintaxis para transpilación entre Web of Science, Sco
   - `cited_by_count`: Citas recibidas acumuladas.
   - `fwci`: Field-Weighted Citation Impact.
   - `has_embedding`: 1 si tiene vector de 768 dimensiones calculado.
-
