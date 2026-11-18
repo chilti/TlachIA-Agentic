@@ -26,6 +26,20 @@ Para que el modelo (como `gpt-oss-120b` en C3 UNAM o `openai/gpt-oss-20b` en LM 
 | [`03-reporte-frentes-investigacion-topics.md`](../templates/03-reporte-frentes-investigacion-topics.md) | **Radar de Inteligencia Tecnológica** | Cartografía temático-multimodal, linajes AMI y alineación ODS | Observatorios de prospectiva, agencias de financiamiento | `sos_topics`, `sos_knomap`, `sos_openalex` |
 | [`04-policy-brief-gobernanza-cyt.md`](../templates/04-policy-brief-gobernanza-cyt.md) | **Policy Brief Ejecutivo (2–4 pp.)** | Resúmenes de evidencia y trade-offs de política pública | Titulares de ministerios (SECIHTI), comités legislativos | `sos_openalex`, `sos_sinapsisai`, `sos_revistaslatam` |
 
+### 2.1. Catálogo de Agent Skills de Plantilla (`.agents/skills/template-*`, Modo Secuencial o `/teamwork`)
+
+Además de las plantillas para LibreChat en `templates/`, el repositorio incluye en [`.agents/skills/`](../.agents/skills/) las **Agent Skills maestras** portables (*OpenAlex-first* + acelerador opcional ClickHouse) compatibles con ejecución autónoma (`/goal`) o en paralelo mediante enjambre (`/teamwork` / `swarm`) y trazabilidad *Full Evidence-First*:
+
+| Agent Skill | Modo de Ejecución | Alcance y Granularidad | Trazabilidad y Salidas Clave |
+| :--- | :--- | :--- | :--- |
+| [`template-articulo-cientifico-imryd`](../.agents/skills/template-articulo-cientifico-imryd/SKILL.md) | `/goal` (secuencial) o `/teamwork` **acotado** (hasta 3–4 *workers* en `./lab_exploration/`) | Artículo Q1/Q2 dirigido por hipótesis ($RQ_1 \dots RQ_k$), **2–3 escalas focales** (`min_docs >= 3–5`) y poda a **3–5 bloques** curados | `exploration_scorecard.csv`, `exploration_log.md`, `*_cluster_eval.csv`, `*_partition_eval.csv`, `QE`/`TE`, agenda dual (*Author-Signaled Future Work* vs. *Unexplored Paths*), auditoría 1:1 OpenAlex y `.md`/`.docx`/`.pdf` |
+| [`template-informe-tecnico-institucional`](../.agents/skills/template-informe-tecnico-institucional/SKILL.md) | `/goal` | Evaluación cienciométrica institucional y benchmarking con pares especializados | Batería de 42+ indicadores sin truncamiento, auditoría OA/APC, censo SNII, Big SOM comparativo y `.md`/`.docx`/`.pdf` |
+| [`template-policy-brief-gobernanza`](../.agents/skills/template-policy-brief-gobernanza/SKILL.md) | `/goal` | Síntesis ejecutiva de 2–4 páginas para rectoría/SECIHTI/legisladores | 3–4 hallazgos más contundentes, trade-offs de OA/APC y ODS, matriz de recomendaciones y `.md`/`.docx`/`.pdf` |
+| [`template-radar-frentes-investigacion`](../.agents/skills/template-radar-frentes-investigacion/SKILL.md) | `/boost` + `/goal` | Cartografía de frentes emergentes, linajes aluviales AMI y revisión nuclear | Competencia `coupling`/`cocitation`/`topics`, `alluvial_lineages.html`, cinética de crecimiento y `.md`/`.docx`/`.pdf` |
+| [`template-estudio-cienciometrico-exhaustivo`](../.agents/skills/template-estudio-cienciometrico-exhaustivo/SKILL.md) | `/teamwork` **en 4 Olas** (propiedad disjunta en `./evidence_vault/`) o `/goal` | Estudio maestro de espectro completo (~39 skills) en **todas las escalas aplicables** (`country`, `institution`, `source`, `author_core`, `topic`, `front`) | `skills_execution_matrix.csv` (*Capability & Scope Gate*), `diagnostic_scorecard.csv`, bóveda `./evidence_vault/`, Big SOM multiescala (`--norm divmax --max-k 15`) y monografía `.md`/`.docx`/`.pdf` |
+
+> **Regla de Frontera:** Usa `template-articulo-cientifico-imryd` cuando busques un manuscrito Q1 con tesis central única y exploración acotada (incluso acelerada en paralelo con `/teamwork`); escala a `template-estudio-cienciometrico-exhaustivo` únicamente cuando necesites auditar todas las escalas y técnicas del ecosistema sin preselección.
+
 ---
 
 ## 3. Guía de Uso en LibreChat: Cómo Lanzar un Estudio
@@ -77,8 +91,10 @@ Sigue con exactitud la plantilla "02-articulo-cientifico-imryd-frentes.md":
 
 ---
 
-## 4. Garantía de Calidad y Verificación
+## 4. Garantía de Calidad y Verificación (*Full Evidence-First*)
 
-1. **Tablas en Markdown en el Chat:** Todas las tablas de datos numéricos se muestran directamente en el mensaje para facilitar su lectura y copiado.
-2. **Artefactos Gráficos en el Panel Lateral:** Cuando el agente invoque herramientas de visualización (`openalex_plot_timeseries`, `openalex_plot_oa_donut`, etc.) o genere código Plotly.js / Mermaid, LibreChat desplegará los gráficos interactivos en el panel lateral de artefactos con capacidad de desacoplamiento (*undocking*).
-3. **Reproducibilidad Computacional y Agéntica (Material Suplementario):** Cada estudio genera y documenta su paquete de reproducibilidad (`supplementary/` o `scripts/` con scripts Python deterministas, archivo `som_state.json`, semillas fijas `random_state=42` y manifiesto agéntico) junto con las declaraciones formales de disponibilidad de datos y código exigidas por revistas internacionales Q1. Esto permite que cualquier investigador reproduzca el estudio de forma humana (ejecutando los scripts) o agéntica (proporcionando la skill a otro agente con el manifiesto).
+1. **Tablas en Markdown sin Columnas Vacías (`N/D` / `N/A`):** Todas las tablas numéricas reportan exclusivamente indicadores calculados con evidencia real en disco.
+2. **Artefactos Gráficos en el Panel Lateral y 300 DPI:** Cuando el agente invoque herramientas de visualización (`openalex_plot_timeseries`, `openalex_plot_oa_donut`, etc.) o genere código Plotly.js / Mermaid, LibreChat desplegará los gráficos interactivos en el panel lateral; en las *Agent Skills*, las figuras se embeben a 300 DPI en `.md`, `.docx` y `.pdf`.
+3. **Trazabilidad Completa (*Full Evidence-First*):** Los flujos analíticos conservan las curvas completas de evaluación (`*_cluster_eval.csv/.png` para $K=2 \dots 15$ verificando máximos locales $K>2$ ante particiones triviales de $K=2$, métricas `QE`/`TE` y normalización `--norm divmax`; `*_partition_eval.csv` y resúmenes AMI), sus manifiestos (`*_run_manifest.json`) y las tablas comparativas (`exploration_scorecard.csv` o `diagnostic_scorecard.csv`) documentando tanto señales ganadoras como corridas descartadas.
+4. **Síntesis Dual de Agenda Futura y Auditoría 1:1 en OpenAlex:** En artículos de investigación y revisiones profundas, se distingue explícitamente entre el **trabajo futuro señalado por los propios autores** y los **caminos no explorados detectados analíticamente** por redes y SOM, con verificación 1:1 de cada DOI frente a OpenAlex.
+5. **Reproducibilidad Computacional y Agéntica (Material Suplementario):** Cada estudio genera y documenta su paquete de reproducibilidad (`supplementary/` o `./evidence_vault/` con `som_state.json`, semillas fijas `random_state=42` y manifiestos) junto con las declaraciones formales de disponibilidad de datos y código exigidas por revistas Q1.
