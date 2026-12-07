@@ -54,7 +54,7 @@ services:
         source: ./librechat.yaml
         target: /app/librechat.yaml
       - type: bind
-        source: /mnt/expansion/desplegados/sos-mcp-services/.agents/skills/openalex-mexico-clickhouse
+        source: ${SOS_SKILLS_MOUNT:-../sos-mcp-services/.agents/skills/openalex-mexico-clickhouse}
         target: /app/skill
         read_only: true
       - librechat_images:/app/client/public/images
