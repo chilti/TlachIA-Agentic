@@ -42,3 +42,4 @@ export CLICKHOUSE_DATABASE="rag"
 ```
 
 > **Manuscript Provenance Rule:** Even when harvested via ClickHouse, cite the scholarly index as **OpenAlex** (specifying the snapshot cutoff date and exact search query) in the article prose; reserve ClickHouse connection parameters strictly for technical reproducibility appendices or logs.
+

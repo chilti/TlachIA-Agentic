@@ -57,6 +57,10 @@ services:
         source: ${SOS_SKILLS_MOUNT:-../sos-mcp-services/.agents/skills/openalex-mexico-clickhouse}
         target: /app/skill
         read_only: true
+      - type: bind
+        source: ./.agents/skills
+        target: /app/.agents/skills
+        read_only: true
       - librechat_images:/app/client/public/images
       - librechat_uploads:/app/uploads
 
