@@ -24,6 +24,7 @@ interface:
     - "sos_knomap"
     - "sos_plmetrix"
     - "sos_revistaslatam"
+    - "sos_tlachiametrics"
     - "sos_openproject"
 
   # Skills configuration
@@ -657,4 +658,9 @@ mcpServers:
   sos_openproject:
     type: sse
     url: http://host.docker.internal:8016/sse
+    timeout: 60000
+
+  sos_tlachiametrics:
+    type: sse
+    url: http://host.docker.internal:8018/sse
     timeout: 60000

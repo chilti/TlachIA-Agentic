@@ -7,13 +7,15 @@ services:
     image: mcp/clickhouse
     restart: always
     environment:
-      # Connect to remote ClickHouse server (rag database)
+      # Connect to remote ClickHouse server (rag database) in strict read-only governed mode
       CLICKHOUSE_HOST: ${CH_REMOTE_HOST:-10.90.0.87}
       CLICKHOUSE_PORT: ${CH_REMOTE_PORT:-8124}
-      CLICKHOUSE_USER: ${CH_REMOTE_USER:-rag_user}
+      CLICKHOUSE_USER: ${CH_REMOTE_READONLY_USER:-${CH_REMOTE_USER:-rag_user}}
       CLICKHOUSE_PASSWORD: ${CH_REMOTE_PASSWORD}
       CLICKHOUSE_DATABASE: ${CH_REMOTE_DATABASE:-rag}
       CLICKHOUSE_SECURE: "false"
+      CLICKHOUSE_READONLY: "1"
+      CLICKHOUSE_CUSTOM_SETTINGS: "readonly=1,max_execution_time=30,max_memory_usage=4294967296"
       CLICKHOUSE_MCP_SERVER_TRANSPORT: "http"
       CLICKHOUSE_MCP_BIND_HOST: "0.0.0.0"  # Bind to all interfaces for container networking
       CLICKHOUSE_MCP_BIND_PORT: "8000"
